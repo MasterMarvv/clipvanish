@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClipVanish.Core/ClipVanish.Core.csproj" />
+    <Project Path="src/ClipVanish/ClipVanish.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClipVanish.E2E/ClipVanish.E2E.csproj" />
+    <Project Path="tests/ClipVanish.Tests/ClipVanish.Tests.csproj" />
+  </Folder>
+</Solution>
