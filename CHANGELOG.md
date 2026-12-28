@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Updates: ClipVanish asks GitHub once a day for a new version and installs it if you agree. A version can be ignored; the next one is announced again.
+- New setting: turn the daily check off. It is on by default and is the only time ClipVanish uses the internet.
+- To get from 0.4.0 to this version, download the file by hand once more.
+
 ## 0.4.0
 
 First public version. Earlier versions were called SnapFade.

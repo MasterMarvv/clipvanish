@@ -26,7 +26,12 @@ internal sealed partial class SettingsWindow : Window
             if (_recording is null && _controller.RetryRefusedHotkeys()) Model.RefreshRows();
         };
         Deactivated += (_, _) => EndRecordingAtOnce();
-        Closed += (_, _) => EndRecordingAtOnce();
+        _controller.Updates.Changed += RefreshUpdate;
+        Closed += (_, _) =>
+        {
+            _controller.Updates.Changed -= RefreshUpdate;
+            EndRecordingAtOnce();
+        };
     }
 
     private SettingsViewModel Model => (SettingsViewModel)DataContext;
@@ -36,6 +41,12 @@ internal sealed partial class SettingsWindow : Window
 
     private bool Confirm(string question) =>
         MessageBox.Show(this, question, "ClipVanish", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+
+    private void RefreshUpdate() => Model.RefreshUpdate();
+
+    private void OnUpdateClick(object sender, RoutedEventArgs e) => Model.RunUpdateAction();
+
+    private void OnIgnoreUpdateClick(object sender, RoutedEventArgs e) => _controller.Updates.Ignore();
 
     private static HotkeyRow RowOf(object sender) => (HotkeyRow)((FrameworkElement)sender).DataContext;
 

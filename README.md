@@ -18,7 +18,8 @@ Press a shortcut, select a region, paste it wherever you need it. After 90 secon
 - **Your own content is safe:** if you have copied something else in the meantime, it is kept.
 - **No trace in the clipboard history** (Win + V) and no sync to other devices.
 - **Also as a file, if you like:** a setting saves every screenshot as PNG in a folder of your choice. It is off by default. ClipVanish can delete these files again after a number of days that you set.
-- **No network:** ClipVanish never connects to the internet. If the folder for files is in OneDrive, the settings point it out.
+- **Updates only if you agree:** ClipVanish asks GitHub once a day for a new version. You can install it with a click, ignore it or turn the check off.
+- **No other network use:** Screenshots are never sent over the internet. If the folder for files is in OneDrive, the settings point it out.
 
 ## Installation
 
@@ -33,6 +34,18 @@ Download the file from the [releases page](../../releases) and start it. There i
 The files are not signed, so Windows SmartScreen warns on the first start: *More info* → *Run anyway*. You can compare the file with `SHA256SUMS.txt`.
 
 To remove ClipVanish, turn off *Start with Windows*, exit it and delete the file and the folder `%APPDATA%\ClipVanish`.
+
+## Updates
+
+ClipVanish looks for a new version on GitHub when it starts and then once a day. If there is one, a notice offers three choices:
+
+- **Update** downloads the file, compares its checksum with the one that GitHub states, replaces the program and restarts it. A screenshot on the clipboard is deleted in the process.
+- **Ignore this version** turns off the notice for this version. You are told about the next one again.
+- **Later** reminds you the next day or at the next start. The menu of the tray icon and the settings offer the update in the meantime.
+
+The program file keeps its name and place, so that shortcuts and *Start with Windows* still work. A name such as `ClipVanish-0.5.0-x64.exe` therefore says nothing about the version after an update; the settings show it. If ClipVanish may not write to its folder, it opens the download page instead.
+
+The check sends no information about you or your PC. As with any website, GitHub sees your IP address. To turn it off, use *Check for updates automatically* in the settings. Versions up to 0.4.0 cannot update themselves.
 
 ## Shortcuts
 
@@ -98,7 +111,7 @@ To add a language, add a block to `src/ClipVanish.Core/Texts.cs`. The compiler r
 
 ### Release
 
-Set the version in `Directory.Build.props`, describe the changes in `CHANGELOG.md` and push a tag such as `v0.1.0`. GitHub Actions then builds the files and creates a draft release for you to check and publish.
+Set the version in `Directory.Build.props`, describe the changes in `CHANGELOG.md` and push a tag such as `v0.1.0`. GitHub Actions then builds the files and creates a draft release for you to check and publish. As soon as it is published as the latest release, ClipVanish offers it to its users. Drafts and prereleases are not offered. Do not rename the files, because the update looks for these names.
 
 ## License
 

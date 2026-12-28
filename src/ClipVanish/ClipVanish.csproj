@@ -16,6 +16,8 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../assets/clipvanish.ico" LogicalName="ClipVanish.ico" />
+    <!-- Set by build.sh, so that an update downloads the same kind of file again. -->
+    <AssemblyMetadata Include="ReleaseVariant" Value="$(ReleaseVariant)" />
     <ProjectReference Include="../ClipVanish.Core/ClipVanish.Core.csproj" />
     <!-- Both UI stacks are referenced; keep the ambiguous names explicit. -->
     <Using Remove="System.Windows.Forms" />

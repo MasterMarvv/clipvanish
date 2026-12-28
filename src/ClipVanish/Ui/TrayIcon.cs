@@ -12,21 +12,22 @@ internal sealed class TrayIcon : IDisposable
     private const int RingSteps = 30;
 
     private readonly WinForms.NotifyIcon _icon = new();
-    private readonly WinForms.ToolStripMenuItem _region, _delayed, _all, _clear, _settings, _exit;
+    private readonly WinForms.ToolStripMenuItem _region, _delayed, _all, _clear, _update, _settings, _exit;
     private readonly Icon _idle;
     private Icon? _ring;
     private int _shownStep = -1;
 
-    public TrayIcon(Action openSettings, Action<SnapAction> run, Action exit)
+    public TrayIcon(Action openSettings, Action<SnapAction> run, Action update, Action exit)
     {
         _region = new WinForms.ToolStripMenuItem("", null, (_, _) => run(SnapAction.Region));
         _delayed = new WinForms.ToolStripMenuItem("", null, (_, _) => run(SnapAction.DelayedRegion));
         _all = new WinForms.ToolStripMenuItem("", null, (_, _) => run(SnapAction.AllMonitors));
         _clear = new WinForms.ToolStripMenuItem("", null, (_, _) => run(SnapAction.ClearNow));
+        _update = new WinForms.ToolStripMenuItem("", null, (_, _) => update());
         _settings = new WinForms.ToolStripMenuItem("", null, (_, _) => openSettings());
         _exit = new WinForms.ToolStripMenuItem("", null, (_, _) => exit());
         var menu = new WinForms.ContextMenuStrip();
-        menu.Items.AddRange([_region, _delayed, _all, new WinForms.ToolStripSeparator(), _clear, new WinForms.ToolStripSeparator(), _settings, _exit]);
+        menu.Items.AddRange([_region, _delayed, _all, new WinForms.ToolStripSeparator(), _clear, new WinForms.ToolStripSeparator(), _update, _settings, _exit]);
 
         _idle = LoadIcon(WinForms.SystemInformation.SmallIconSize);
         _icon.ContextMenuStrip = menu;
@@ -42,7 +43,8 @@ internal sealed class TrayIcon : IDisposable
         return new Icon(stream, size);
     }
 
-    public void Update(Texts texts, int delaySeconds, int secondsLeft, double fraction)
+    /// <param name="newVersion">A version to offer, or null.</param>
+    public void Update(Texts texts, int delaySeconds, Version? newVersion, int secondsLeft, double fraction)
     {
         bool active = secondsLeft > 0;
         _region.Text = texts.MenuCaptureRegion;
@@ -50,6 +52,8 @@ internal sealed class TrayIcon : IDisposable
         _all.Text = texts.MenuCaptureAll;
         _clear.Text = texts.MenuClearNow;
         _clear.Enabled = active;
+        _update.Text = string.Format(texts.MenuUpdate, newVersion);
+        _update.Visible = newVersion is not null;
         _settings.Text = texts.MenuSettings;
         _exit.Text = texts.MenuExit;
 

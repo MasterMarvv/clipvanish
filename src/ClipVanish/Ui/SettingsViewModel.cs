@@ -127,6 +127,55 @@ internal sealed class SettingsViewModel : INotifyPropertyChanged
         }
     }
 
+    public bool CheckForUpdates
+    {
+        get => _controller.Settings.CheckForUpdates;
+        set
+        {
+            _controller.Change(_controller.Settings with { CheckForUpdates = value });
+            _controller.Updates.SearchIfDue();
+        }
+    }
+
+    public string UpdateStatus => _controller.Updates switch
+    {
+        { State: UpdateState.Searching } => T.UpdateSearching,
+        { State: UpdateState.Downloading, Percent: int percent } => string.Format(T.UpdateDownloading, percent),
+        { State: UpdateState.Installing } => T.UpdateInstalling,
+        // Still true if a later search has failed.
+        { Found: { } release } => string.Format(T.UpdateAvailable, release.Version),
+        { State: UpdateState.UpToDate } => T.UpdateNone,
+        { State: UpdateState.SearchFailed } => T.UpdateSearchFailed,
+        _ => "",
+    };
+
+    public bool HasUpdateStatus => UpdateStatus.Length > 0;
+
+    public string UpdateAction => _controller.Updates switch
+    {
+        { State: UpdateState.Downloading } => T.UpdateCancel,
+        { Found: not null } => T.UpdateNow,
+        _ => T.UpdateSearch,
+    };
+
+    public bool CanUpdate => _controller.Updates.State is not (UpdateState.Searching or UpdateState.Installing);
+
+    public bool CanIgnoreUpdate => !_controller.Updates.IsBusy && _controller.Updates.Offer is not null;
+
+    public async void RunUpdateAction()
+    {
+        Updater updates = _controller.Updates;
+        if (updates.State == UpdateState.Downloading) updates.Cancel();
+        else if (updates.Found is not null) updates.Install();
+        else await updates.SearchAsync();
+    }
+
+    public void RefreshUpdate()
+    {
+        foreach (string property in new[] { nameof(UpdateStatus), nameof(HasUpdateStatus), nameof(UpdateAction), nameof(CanUpdate), nameof(CanIgnoreUpdate) })
+            Notify(property);
+    }
+
     public string Language
     {
         get => _controller.Settings.Language;
