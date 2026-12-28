@@ -237,8 +237,30 @@
         </DockPanel>
       </Border>
 
+      <TextBlock Text="{Binding T.Updates}" Style="{StaticResource Section}" />
+      <Border Style="{StaticResource Card}">
+        <DockPanel>
+          <CheckBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding CheckForUpdates}" AutomationProperties.Name="{Binding T.CheckForUpdates}" />
+          <StackPanel>
+            <TextBlock Text="{Binding T.CheckForUpdates}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding T.CheckForUpdatesHint}" Style="{StaticResource Hint}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Border Style="{StaticResource Card}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="{Binding UpdateAction}" IsEnabled="{Binding CanUpdate}" Click="OnUpdateClick" Margin="4,0,0,0" />
+          <Button DockPanel.Dock="Right" Content="{Binding T.IgnoreVersion}" Click="OnIgnoreUpdateClick" Margin="12,0,0,0"
+                  Visibility="{Binding CanIgnoreUpdate, Converter={StaticResource Visible}}" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding Version}" />
+            <TextBlock Text="{Binding UpdateStatus}" Style="{StaticResource Hint}" AutomationProperties.LiveSetting="Polite"
+                       Visibility="{Binding HasUpdateStatus, Converter={StaticResource Visible}}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
       <TextBlock Text="{Binding Privacy}" Style="{StaticResource Hint}" Margin="0,16,0,0" />
-      <TextBlock Text="{Binding Version}" Style="{StaticResource Hint}" Margin="0,8,0,0" />
     </StackPanel>
   </ScrollViewer>
 </Window>

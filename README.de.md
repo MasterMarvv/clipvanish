@@ -18,7 +18,8 @@ Tastenkombination drücken, Bereich auswählen, einfügen. Spätestens nach 90 S
 - **Eigene Inhalte bleiben erhalten:** Hast du inzwischen etwas anderes kopiert, rührt ClipVanish es nicht an.
 - **Keine Spur im Zwischenablageverlauf** (Win + V) und keine Übertragung auf andere Geräte.
 - **Auf Wunsch auch als Datei:** Eine Einstellung speichert jeden Screenshot als PNG in einem Ordner deiner Wahl. Sie ist anfangs aus. Auf Wunsch löscht ClipVanish diese Dateien nach einer einstellbaren Zahl von Tagen wieder.
-- **Kein Netz:** ClipVanish geht nie ins Internet. Liegt der Ordner für die Dateien in OneDrive, weisen die Einstellungen darauf hin.
+- **Updates nur mit Zustimmung:** ClipVanish fragt einmal am Tag bei GitHub nach einer neuen Version. Du kannst sie mit einem Klick installieren, ignorieren oder die Suche ausschalten.
+- **Sonst kein Netz:** Screenshots werden nie ins Internet gesendet. Liegt der Ordner für die Dateien in OneDrive, weisen die Einstellungen darauf hin.
 
 ## Installation
 
@@ -33,6 +34,18 @@ Datei von der [Release-Seite](../../releases) herunterladen und starten. Es gibt
 Die Dateien sind nicht signiert, deshalb warnt Windows SmartScreen beim ersten Start: *Weitere Informationen* → *Trotzdem ausführen*. Zum Vergleichen liegt `SHA256SUMS.txt` bei.
 
 Zum Entfernen *Mit Windows starten* ausschalten, ClipVanish beenden und die Datei sowie den Ordner `%APPDATA%\ClipVanish` löschen.
+
+## Updates
+
+ClipVanish sucht beim Start und danach einmal am Tag auf GitHub nach einer neuen Version. Gibt es eine, bietet ein Hinweis drei Möglichkeiten:
+
+- **Aktualisieren** lädt die Datei, vergleicht ihre Prüfsumme mit der Angabe von GitHub, ersetzt das Programm und startet es neu. Ein Screenshot in der Zwischenablage wird dabei gelöscht.
+- **Version ignorieren** schaltet den Hinweis für diese Version ab. Bei der nächsten meldet sich ClipVanish wieder.
+- **Später** erinnert dich am nächsten Tag oder beim nächsten Start. Solange bieten das Menü des Symbols im Infobereich und die Einstellungen das Update an.
+
+Die Programmdatei behält Namen und Ort, damit Verknüpfungen und *Mit Windows starten* weiter funktionieren. Ein Name wie `ClipVanish-0.5.0-x64.exe` sagt nach einem Update also nichts mehr über die Version aus; sie steht in den Einstellungen. Darf ClipVanish nicht in seinen Ordner schreiben, öffnet es stattdessen die Download-Seite.
+
+Die Suche überträgt keine Angaben über dich oder deinen PC. Wie bei jeder Website sieht GitHub deine IP-Adresse. Abschalten lässt sie sich in den Einstellungen unter *Automatisch nach Updates suchen*. Versionen bis 0.4.0 können sich noch nicht selbst aktualisieren.
 
 ## Tastenkombinationen
 

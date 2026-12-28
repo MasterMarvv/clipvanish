@@ -31,6 +31,10 @@ public sealed record AppSettings
     public int DeleteFilesAfterDays { get; init; }
     /// <summary>Waiting time of <see cref="SnapAction.DelayedRegion"/>.</summary>
     public int DelaySeconds { get; init; } = 5;
+    /// <summary>Asks GitHub for a new version once a day.</summary>
+    public bool CheckForUpdates { get; init; } = true;
+    /// <summary>No notice about this version and older ones. Empty means none is ignored.</summary>
+    public string IgnoredVersion { get; init; } = "";
     /// <summary><c>system</c>, <c>de</c> or <c>en</c>.</summary>
     public string Language { get; init; } = "system";
     /// <summary>An empty text means that the action has no shortcut.</summary>
@@ -75,6 +79,7 @@ public sealed record AppSettings
             SaveFolder = SaveFolder ?? "",
             DeleteFilesAfterDays = Math.Clamp(DeleteFilesAfterDays, 0, 3650),
             DelaySeconds = Math.Clamp(DelaySeconds, 2, 30),
+            IgnoredVersion = Release.ParseVersion(IgnoredVersion)?.ToString() ?? "",
             Language = Language is "de" or "en" ? Language : "system",
             Hotkeys = hotkeys,
         };

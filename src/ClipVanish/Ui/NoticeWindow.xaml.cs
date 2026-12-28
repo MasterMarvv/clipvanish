@@ -7,6 +7,9 @@ using ClipVanish.Platform;
 
 namespace ClipVanish.Ui;
 
+/// <param name="Run">Called after the notice has disappeared.</param>
+internal sealed record NoticeButton(string Text, Action Run);
+
 /// <summary>
 /// Small message in the corner of the current screen. Unlike a Windows notification it leaves no
 /// entry in the notification center, and it never takes the keyboard focus.
@@ -30,12 +33,15 @@ internal sealed partial class NoticeWindow : Window
     }
 
     /// <param name="untilHidden">Stay until <see cref="Window.Hide"/> instead of disappearing after a few seconds.</param>
-    public void Show(string heading, string details, bool isError, Action? onClick = null, bool untilHidden = false)
+    public void Show(string heading, string details, bool isError, Action? onClick = null, bool untilHidden = false,
+        IReadOnlyList<NoticeButton>? buttons = null)
     {
         Heading.Text = heading;
         Details.Text = details;
         Details.Visibility = details.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         Stripe.Background = isError ? ErrorBrush : InfoBrush;
+        Buttons.ItemsSource = buttons;
+        Buttons.Visibility = buttons is null ? Visibility.Collapsed : Visibility.Visible;
         _onClick = onClick;
 
         IntPtr handle = new WindowInteropHelper(this).EnsureHandle();
@@ -71,5 +77,11 @@ internal sealed partial class NoticeWindow : Window
         base.OnMouseLeftButtonUp(e);
         Hide();
         _onClick?.Invoke();
+    }
+
+    private void OnButtonClick(object sender, RoutedEventArgs e)
+    {
+        Hide();
+        ((NoticeButton)((FrameworkElement)sender).DataContext).Run();
     }
 }

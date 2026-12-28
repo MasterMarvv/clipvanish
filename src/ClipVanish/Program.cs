@@ -10,6 +10,12 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        if (args is [UpdateInstaller.InstallArgument, string program, string process])
+        {
+            UpdateInstaller.Install(program, int.Parse(process));
+            return;
+        }
+
         using var mutex = new Mutex(true, @"Local\ClipVanish.Instance", out bool first);
         using var showSettings = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\ClipVanish.ShowSettings");
         if (!first)
@@ -33,7 +39,9 @@ internal static class Program
             (_, _) => app.Dispatcher.BeginInvoke(DispatcherPriority.Normal, controller.OpenSettings),
             null, Timeout.Infinite, executeOnlyOnce: false);
 
-        controller.Start(openSettings: !args.Contains(Autostart.BackgroundArgument, StringComparer.OrdinalIgnoreCase));
+        controller.Start(openSettings: !args.Contains(Autostart.BackgroundArgument, StringComparer.OrdinalIgnoreCase),
+            updated: args.Contains(UpdateInstaller.DoneArgument) ? true
+                : args.Contains(UpdateInstaller.FailedArgument) ? false : null);
         app.Run();
         wait.Unregister(null);
     }

@@ -26,6 +26,8 @@ public sealed class SettingsTests : IDisposable
         Assert.Equal(90, settings.ClearAfterSeconds);
         Assert.False(settings.SaveToFolder);
         Assert.Equal(0, settings.DeleteFilesAfterDays);
+        Assert.True(settings.CheckForUpdates);
+        Assert.Equal("", settings.IgnoredVersion);
         Assert.Equal(AppSettings.DefaultHotkeys, settings.Normalize().Hotkeys);
     }
 
@@ -33,7 +35,7 @@ public sealed class SettingsTests : IDisposable
     public void SavesAndLoads()
     {
         Hotkey.TryParse("Ctrl+Shift+X", out Hotkey hotkey);
-        AppSettings saved = (new AppSettings { ClearAfterSeconds = 30, ClearOnLock = false, Language = "en", SaveToFolder = true, SaveFolder = _folder, DeleteFilesAfterDays = 30, DelaySeconds = 3 })
+        AppSettings saved = (new AppSettings { ClearAfterSeconds = 30, ClearOnLock = false, Language = "en", SaveToFolder = true, SaveFolder = _folder, DeleteFilesAfterDays = 30, DelaySeconds = 3, CheckForUpdates = false, IgnoredVersion = "1.2.3" })
             .WithHotkey(SnapAction.Region, hotkey)
             .WithHotkey(SnapAction.ActiveWindow, null);
         var store = new SettingsStore(File);
@@ -47,6 +49,8 @@ public sealed class SettingsTests : IDisposable
         Assert.Equal(_folder, loaded.SaveFolder);
         Assert.Equal(30, loaded.DeleteFilesAfterDays);
         Assert.Equal(3, loaded.DelaySeconds);
+        Assert.False(loaded.CheckForUpdates);
+        Assert.Equal("1.2.3", loaded.IgnoredVersion);
         Assert.Equal(hotkey, loaded.HotkeyFor(SnapAction.Region));
         Assert.Null(loaded.HotkeyFor(SnapAction.ActiveWindow));
     }
@@ -76,6 +80,7 @@ public sealed class SettingsTests : IDisposable
         Assert.Null(settings.HotkeyFor(SnapAction.DelayedRegion));
         Assert.Equal(0, settings.DeleteFilesAfterDays);
         Assert.Equal(5, settings.DelaySeconds);
+        Assert.True(settings.CheckForUpdates);
     }
 
     [Fact]
@@ -103,12 +108,13 @@ public sealed class SettingsTests : IDisposable
 
     [Theory]
     [InlineData("null")]
-    [InlineData("""{ "hotkeys": null, "language": null, "saveFolder": null }""")]
+    [InlineData("""{ "hotkeys": null, "language": null, "saveFolder": null, "ignoredVersion": null }""")]
     public void SurvivesNulls(string content)
     {
         AppSettings settings = LoadText(content);
         Assert.Equal("system", settings.Language);
         Assert.Equal("", settings.SaveFolder);
+        Assert.Equal("", settings.IgnoredVersion);
         Assert.NotNull(settings.HotkeyFor(SnapAction.Region));
     }
 }

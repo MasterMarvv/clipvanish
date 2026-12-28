@@ -59,6 +59,20 @@ public sealed record Texts
     public required string AutostartHint { get; init; }
     public required string Language { get; init; }
     public required string LanguageSystem { get; init; }
+    public required string Updates { get; init; }
+    public required string CheckForUpdates { get; init; }
+    public required string CheckForUpdatesHint { get; init; }
+    public required string UpdateSearch { get; init; }
+    public required string UpdateNow { get; init; }
+    public required string UpdateLater { get; init; }
+    public required string UpdateCancel { get; init; }
+    public required string IgnoreVersion { get; init; }
+    public required string UpdateSearching { get; init; }
+    public required string UpdateSearchFailed { get; init; }
+    public required string UpdateNone { get; init; }
+    public required string UpdateAvailable { get; init; }
+    public required string UpdateDownloading { get; init; }
+    public required string UpdateInstalling { get; init; }
     public required string Privacy { get; init; }
     public required string PrivacyWithFiles { get; init; }
     public required string RegionHelp { get; init; }
@@ -75,10 +89,19 @@ public sealed record Texts
     public required string NoticeSaveFailed { get; init; }
     public required string NoticeWaiting { get; init; }
     public required string NoticeWaitingHint { get; init; }
+    public required string NoticeUpdateHint { get; init; }
+    public required string NoticeUpdated { get; init; }
+    public required string NoticeUpdatedHint { get; init; }
+    public required string NoticeUpdateFailed { get; init; }
+    public required string NoticeUpdateFailedHint { get; init; }
+    public required string NoticeUpdateDamaged { get; init; }
+    public required string NoticeUpdateByHand { get; init; }
+    public required string NoticeUpdateByHandHint { get; init; }
     public required string MenuCaptureRegion { get; init; }
     public required string MenuCaptureAll { get; init; }
     public required string MenuCaptureDelayed { get; init; }
     public required string MenuClearNow { get; init; }
+    public required string MenuUpdate { get; init; }
     public required string MenuSettings { get; init; }
     public required string MenuExit { get; init; }
     public required string TrayIdle { get; init; }
@@ -162,8 +185,22 @@ public sealed record Texts
         AutostartHint = "ClipVanish läuft dann unauffällig im Infobereich.",
         Language = "Sprache",
         LanguageSystem = "Wie Windows",
+        Updates = "Updates",
+        CheckForUpdates = "Automatisch nach Updates suchen",
+        CheckForUpdatesHint = "Fragt einmal am Tag bei GitHub nach. Installiert wird erst, wenn du zustimmst.",
+        UpdateSearch = "Jetzt suchen",
+        UpdateNow = "Aktualisieren",
+        UpdateLater = "Später",
+        UpdateCancel = "Abbrechen",
+        IgnoreVersion = "Version ignorieren",
+        UpdateSearching = "Wird gesucht …",
+        UpdateSearchFailed = "GitHub ist gerade nicht erreichbar.",
+        UpdateNone = "ClipVanish ist aktuell.",
+        UpdateAvailable = "ClipVanish {0} ist verfügbar",
+        UpdateDownloading = "Update wird geladen … {0} %",
+        UpdateInstalling = "Update wird installiert …",
         Privacy = "Screenshots werden nie als Datei gespeichert, nie ins Internet gesendet und nicht in den Zwischenablageverlauf (Win + V) aufgenommen.",
-        PrivacyWithFiles = "Screenshots werden im gewählten Ordner gespeichert. ClipVanish sendet nichts ins Internet und schreibt nichts in den Zwischenablageverlauf (Win + V).",
+        PrivacyWithFiles = "Screenshots werden im gewählten Ordner gespeichert. ClipVanish sendet sie nie ins Internet und nimmt sie nicht in den Zwischenablageverlauf (Win + V) auf.",
         RegionHelp = "Ziehen: Bereich  ·  Klicken: Fenster  ·  Esc: Abbrechen",
         NoticeCopied = "Screenshot kopiert ({0} × {1})",
         NoticeCopiedAndSaved = "Screenshot kopiert und gespeichert ({0} × {1})",
@@ -178,10 +215,19 @@ public sealed record Texts
         NoticeSaveFailed = "Die Einstellungen konnten nicht gespeichert werden.",
         NoticeWaiting = "Aufnahme in {0} …",
         NoticeWaitingHint = "Zum Abbrechen hier klicken",
+        NoticeUpdateHint = "Installiert ist {0}. Klicke auf diesen Text, um zu sehen, was neu ist.",
+        NoticeUpdated = "ClipVanish wurde auf {0} aktualisiert",
+        NoticeUpdatedHint = "Hier klicken, um zu sehen, was neu ist",
+        NoticeUpdateFailed = "Das Update konnte nicht installiert werden.",
+        NoticeUpdateFailedHint = "Die bisherige Version läuft weiter.",
+        NoticeUpdateDamaged = "Die heruntergeladene Datei ist beschädigt.",
+        NoticeUpdateByHand = "Bitte lade die neue Version von Hand herunter.",
+        NoticeUpdateByHandHint = "ClipVanish kann seine Datei hier nicht ersetzen. Die Download-Seite wird geöffnet.",
         MenuCaptureRegion = "Bereich aufnehmen",
         MenuCaptureAll = "Alle Bildschirme aufnehmen",
         MenuCaptureDelayed = "Bereich in {0} Sekunden aufnehmen",
         MenuClearNow = "Screenshot jetzt löschen",
+        MenuUpdate = "Auf Version {0} aktualisieren",
         MenuSettings = "Einstellungen",
         MenuExit = "Beenden",
         TrayIdle = "ClipVanish – bereit",
@@ -285,8 +331,22 @@ public sealed record Texts
         AutostartHint = "ClipVanish then runs quietly in the notification area.",
         Language = "Language",
         LanguageSystem = "Same as Windows",
+        Updates = "Updates",
+        CheckForUpdates = "Check for updates automatically",
+        CheckForUpdatesHint = "Asks GitHub once a day. Nothing is installed until you agree.",
+        UpdateSearch = "Check now",
+        UpdateNow = "Update",
+        UpdateLater = "Later",
+        UpdateCancel = "Cancel",
+        IgnoreVersion = "Ignore this version",
+        UpdateSearching = "Checking …",
+        UpdateSearchFailed = "GitHub cannot be reached at the moment.",
+        UpdateNone = "ClipVanish is up to date.",
+        UpdateAvailable = "ClipVanish {0} is available",
+        UpdateDownloading = "Downloading update … {0} %",
+        UpdateInstalling = "Installing update …",
         Privacy = "Screenshots are never saved as a file, never sent over the internet and not added to the clipboard history (Win + V).",
-        PrivacyWithFiles = "Screenshots are saved in the chosen folder. ClipVanish sends nothing over the internet and adds nothing to the clipboard history (Win + V).",
+        PrivacyWithFiles = "Screenshots are saved in the chosen folder. ClipVanish never sends them over the internet and does not add them to the clipboard history (Win + V).",
         RegionHelp = "Drag: region  ·  Click: window  ·  Esc: cancel",
         NoticeCopied = "Screenshot copied ({0} × {1})",
         NoticeCopiedAndSaved = "Screenshot copied and saved ({0} × {1})",
@@ -301,10 +361,19 @@ public sealed record Texts
         NoticeSaveFailed = "The settings could not be saved.",
         NoticeWaiting = "Capture in {0} …",
         NoticeWaitingHint = "Click here to cancel",
+        NoticeUpdateHint = "You have {0}. Click this text to see what is new.",
+        NoticeUpdated = "ClipVanish was updated to {0}",
+        NoticeUpdatedHint = "Click here to see what is new",
+        NoticeUpdateFailed = "The update could not be installed.",
+        NoticeUpdateFailedHint = "The previous version keeps running.",
+        NoticeUpdateDamaged = "The downloaded file is damaged.",
+        NoticeUpdateByHand = "Please download the new version yourself.",
+        NoticeUpdateByHandHint = "ClipVanish cannot replace its file here. The download page is being opened.",
         MenuCaptureRegion = "Capture region",
         MenuCaptureAll = "Capture all screens",
         MenuCaptureDelayed = "Capture region in {0} seconds",
         MenuClearNow = "Delete screenshot now",
+        MenuUpdate = "Update to version {0}",
         MenuSettings = "Settings",
         MenuExit = "Exit",
         TrayIdle = "ClipVanish – ready",

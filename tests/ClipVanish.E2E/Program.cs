@@ -36,6 +36,7 @@ internal static class Program
                 saveFolder = saveTo,
                 deleteFilesAfterDays = 1,
                 delaySeconds = 3,
+                checkForUpdates = false,
                 hotkeys = new { delayedRegion = "Ctrl+Alt+F9" },
             }));
         Configure();

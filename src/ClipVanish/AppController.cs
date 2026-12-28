@@ -47,12 +47,22 @@ internal sealed class AppController : IDisposable
         _messages.AddHook(OnMessage);
         _clipboard = new ClipboardGuard(_messages.Handle);
         _hotkeys = new HotkeyRegistrar(_messages.Handle);
-        _tray = new TrayIcon(OpenSettings, Run, _app.Shutdown);
+        Updates = new Updater(this, _app.Shutdown);
+        Updates.Changed += UpdateTray;
+        _tray = new TrayIcon(OpenSettings, Run, Updates.Install, _app.Shutdown);
         _timer.Tick += (_, _) => Tick();
-        _hourly.Tick += (_, _) => DeleteOldFiles();
+        _hourly.Tick += (_, _) =>
+        {
+            DeleteOldFiles();
+            Updates.SearchIfDue();
+        };
     }
 
     public AppSettings Settings { get; private set; }
+
+    public Updater Updates { get; }
+
+    public bool IsCapturing => _capturing || _waiting is not null;
 
     public Texts Texts => Texts.For(Settings.Language, CultureInfo.CurrentUICulture);
 
@@ -63,7 +73,8 @@ internal sealed class AppController : IDisposable
 
     public IReadOnlySet<SnapAction> RefusedHotkeys => _hotkeys.Refused;
 
-    public void Start(bool openSettings)
+    /// <param name="updated">See <see cref="Updater.Start"/>.</param>
+    public void Start(bool openSettings, bool? updated)
     {
         Native.AddClipboardFormatListener(_messages.Handle);
         SystemEvents.SessionSwitch += OnSessionSwitch;
@@ -76,6 +87,7 @@ internal sealed class AppController : IDisposable
 
         if (openSettings) OpenSettings();
         else if (_hotkeys.Refused.Count > 0) ShowRefusedHotkeys();
+        Updates.Start(updated);
     }
 
     // --- Shortcuts and settings ---------------------------------------------------------------
@@ -206,6 +218,8 @@ internal sealed class AppController : IDisposable
         using var waiting = new CancellationTokenSource();
         _waiting = waiting;
         int seconds = Settings.DelaySeconds;
+        // The countdown appears in the same place.
+        Updates.HideNotice();
         _waitingNotice.Show(string.Format(Texts.NoticeWaiting, seconds), Texts.NoticeWaitingHint, isError: false,
             () => StopWaiting(), untilHidden: true);
         try
@@ -251,9 +265,10 @@ internal sealed class AppController : IDisposable
         };
         if (area.IsEmpty) area = monitor;
 
-        if (_notice.IsVisible)
+        if (_notice.IsVisible || Updates.NoticeIsVisible)
         {
             _notice.Hide();
+            Updates.HideNotice();
             // Wait until the screen has really been drawn without the notice.
             Native.DwmFlush();
             Native.DwmFlush();
@@ -396,7 +411,8 @@ internal sealed class AppController : IDisposable
             Thread.Sleep(BusyRetryInterval);
     }
 
-    private void UpdateTray() => _tray.Update(Texts, Settings.DelaySeconds, _countdown.SecondsLeft, _countdown.Fraction);
+    private void UpdateTray() => _tray.Update(Texts, Settings.DelaySeconds, Updates.IsBusy ? null : Updates.Offer?.Version,
+        _countdown.SecondsLeft, _countdown.Fraction);
 
     // --- Windows messages ---------------------------------------------------------------------
 
@@ -439,6 +455,7 @@ internal sealed class AppController : IDisposable
         _hotkeys.Release();
         Native.RemoveClipboardFormatListener(_messages.Handle);
         _tray.Dispose();
+        Updates.Dispose();
         _messages.Dispose();
         // Let a file that is being written finish.
         try { _saving.Wait(TimeSpan.FromSeconds(5)); }
